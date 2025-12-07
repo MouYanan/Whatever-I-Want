@@ -1,0 +1,425 @@
+用setw打印星号
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+int main() {
+    int n;
+    cout << "请输入金字塔的行数: ";
+    cin >> n;
+
+    // 外层循环控制行数
+    for (int i = 1; i <= n; ++i) {
+        // 打印空格
+        for (int j = 1; j <= n - i; ++j) {
+            cout << setw(1) << " ";
+        }
+
+        // 打印左半部分的星号
+        for (int k = 1; k <= i; ++k) {
+            cout << setw(1) << "*";
+        }
+
+        // 打印右半部分的星号（除了第一行）
+        for (int l = i - 1; l >= 1; --l) {
+            cout << setw(1) << "*";
+        }
+
+        // 换行
+        cout << endl;
+    }
+	return 0;
+}
+
+
+
+函数重载求最小值
+#include <iostream>
+
+using namespace std;
+
+int min(int [],int);
+
+double min(double[],int);
+
+float min(float[],int);
+
+long min(long[],int);
+
+int main(){
+
+         int a[6]={2,22,0,-6,67,-111};
+
+         int aa[4]={5,19,2,28};
+
+         double b[8]={2.2,62,-6.1,500,68.2,-500.345,-8,1000};
+         float c[4]={3.2,-8.61,699,33};
+         long d[3]={3265891,14789,-63256};
+         cout<<"the least number in a[6] is "<<min(a,6)<<endl;
+        cout<<"the least number in b[8] is "<<min(b,8)<<endl;
+         cout<<"the least number in c[4] is "<<min(c,4)<<endl;
+        cout<<"the least number in d[3] is "<<min(d,3)<<endl;
+         cout<<"the least number in aa[4] is "<<min(aa,4)<<endl;
+         return 0;
+}
+int min(int arr[], int size) {
+    int minVal = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < minVal) {
+            minVal = arr[i];
+        }
+    }
+    return minVal;
+}
+
+// 计算 double 类型数组中的最小值
+double min(double arr[], int size) {
+    double minVal = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < minVal) {
+            minVal = arr[i];
+        }
+    }
+    return minVal;
+}
+
+// 计算 float 类型数组中的最小值
+float min(float arr[], int size) {
+    float minVal = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < minVal) {
+            minVal = arr[i];
+        }
+    }
+    return minVal;
+}
+
+// 计算 long 类型数组中的最小值
+long min(long arr[], int size) {
+    long minVal = arr[0];
+    for (int i = 1; i < size; i++) {
+        if (arr[i] < minVal) {
+            minVal = arr[i];
+        }
+    }
+    return minVal;
+}
+
+
+
+
+重载函数求平均值
+#include <iostream>
+using namespace std;
+int avg(int arr[], int size) {
+    int sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += arr[i];
+    }
+    return sum / size;
+}
+double avg(double arr[], int size) {
+    double sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += arr[i];
+    }
+    return sum / size;
+}
+double avg(long arr[], int size) {
+    int sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += arr[i];
+    }
+    return sum / size;
+}
+int main(){
+
+    int a[5]={2,39,-6,11,-100};
+    int b[4]={5,6,1,28};
+    double c[7]={72,-6.1,97,68.2,-51.3,-8,1234};
+    long d[3]={658L,1489L,-256L};
+    cout<<avg(a,5)<<endl;
+    cout<<avg(b,4)<<endl;
+    cout<<avg(c,7)<<endl;
+    cout<<avg(d,3)<<endl;
+    return 0;
+
+}
+
+
+
+
+算高校老师的课酬
+#include <iostream>
+#include <string>
+using namespace std;
+int main()
+{
+    const int js=100,fjs=80,jshi=60,zj=40;
+    string name;
+    string title;
+    int hour;
+    double wage;
+    cout<<"please input name,title(js,fjs,jshi,zj),hour:"<<endl;
+    cin>>name>>title>>hour;
+    if(title == "js") {
+        wage = js*hour;
+    }
+    if(title == "fjs") {
+        wage = fjs*hour;
+    }
+    if(title == "jshi") {
+        wage = jshi*hour;
+    }
+    if(title == "zj") {
+        wage = zj*hour;
+    }
+    cout<<"the wage is :"<<wage<<endl;
+    //你的代码将被嵌在这里
+    return 0;
+}
+
+
+
+
+求两坐标距离
+#include <iostream>
+#include <cmath>
+using namespace std;
+// 定义二维坐标系的类 TwoCoor
+class TwoCoor {
+private:
+    double x;  // x 坐标
+    double y;  // y 坐标
+public:
+    // 构造函数，用于初始化坐标值
+    TwoCoor(double x_val, double y_val) : x(x_val), y(y_val) {}
+
+    // 获取 x 坐标
+    double getX() const {
+        return x;
+    }
+
+    // 获取 y 坐标
+    double getY() const {
+        return y;
+    }
+};
+
+// 计算两点间距离的函数
+double dist(const TwoCoor& p1, const TwoCoor& p2) {
+    double dx = p1.getX() - p2.getX();  // 计算 x 坐标的差值
+    double dy = p1.getY() - p2.getY();  // 计算 y 坐标的差值
+    return sqrt(dx * dx + dy * dy);  // 根据勾股定理计算距离
+}
+
+int main() {
+    TwoCoor p1(3, 0), p2(0, 4);
+    cout << dist(p1, p2);
+    return 0;
+}
+
+
+
+
+		设计类工人worker
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Salary {
+private:
+    double Wage, Subsidy, Rent, WaterFee, ElecFee;
+public:
+    Salary(double i1, double i2 = 0, double i3 = 0, double i4 = 0, double i5 = 0) {
+        Wage = i1;
+        Subsidy = i2;
+        Rent = i3;
+        WaterFee = i4;
+        ElecFee = i5;
+    }
+    Salary() {
+        Wage = Subsidy = Rent = WaterFee = ElecFee = 0;
+    }
+    void setWage(double f) { Wage = f; }
+    double getWage() { return Wage; }
+    void setSubsidy(double f) { Subsidy = f; }
+    double getSubsidy() { return Subsidy; }
+    void setRent(double f) { Rent = f; }
+    double getRent() { return Rent; }
+    void setWaterFee(double f) { WaterFee = f; }
+    double getWaterFee() { return WaterFee; }
+    void setElecFee(double f) { ElecFee = f; }
+    double getElecFee() { return ElecFee; }
+    double RealSalary() {
+        return Wage + Subsidy - Rent - WaterFee - ElecFee;
+    }
+};
+
+class Worker {
+private:
+    string name;
+    int age;
+    string Dept;
+    Salary salary;
+    static int num;  // 静态成员变量统计工人人数
+public:
+    Worker(const string& n = "", int a = 0, const string& d = "", double wage = 0) : name(n), age(a), Dept(d), salary(wage) {
+        num++;  // 每次创建对象，人数加1
+    }
+    ~Worker() {
+        num--;  // 对象销毁时，人数减1
+    }
+    void setName(const string& n) { name = n; }
+    string getName() const { return name; }
+    void setAge(int a) { age = a; }
+    int getAge() const { return age; }
+    void setDept(const string& d) { Dept = d; }
+    string getDept() const { return Dept; }
+    Salary getSalary() const { return salary; }
+    static int getNum() { return num; }  // 静态成员函数获取工人人数
+};
+
+int Worker::num = 0;  // 静态成员变量初始化
+
+int main() {
+    Worker w1("John", 30, "design");
+    Worker w2;
+    cout << "the total num is: " << w1.getNum() << endl;
+    w2.setName("Linda");
+    cout << "in w2 the name is: " << w2.getName() << endl;
+    return 0;
+}
+
+
+设计教师学生类
+#include <iostream>
+using namespace std;
+#include <string>
+
+class Person{
+private:
+    string name;
+    int age;
+    string sex;
+public:
+    Person(string = "", int = 0, string = "");
+    void inputname(){cin >> name;}
+    void printname(){cout << name << endl;}
+    void inputage(){cin >> age;}
+    void printage(){cout << age << endl;}
+    void inputsex(){cin >> sex;}
+    void printsex(){cout << sex << endl;}
+};
+
+Person::Person(string Name, int Age, string Sex){
+    name = Name;
+    age = Age;
+    sex = Sex;
+}
+
+class Teacher : public Person {
+private:
+    string teacherID;
+    string title;
+    string department;
+public:
+    Teacher(string Name = "", int Age = 0, string Sex = "", string ID = "", string Title = "", string Dept = "")
+        : Person(Name, Age, Sex), teacherID(ID), title(Title), department(Dept) {}
+
+    void inputTeacherID() {
+        cin >> teacherID;
+    }
+
+    void inputTitle() {
+        cin >> title;
+    }
+
+    void inputDepartment() {
+        cin >> department;
+    }
+
+    void printTeacherID() {
+        cout << teacherID << endl;
+    }
+
+    void printTitle() {
+        cout << title << endl;
+    }
+
+    void printDepartment() {
+        cout << department << endl;
+    }
+};
+
+class Student : public Person {
+private:
+    string studentID;
+    string className;
+    int chineseScore;
+    int mathScore;
+    int englishScore;
+public:
+    Student(string Name = "", int Age = 0, string Sex = "", string ID = "", string Class = "", int Chinese = 0, int Math = 0, int English = 0)
+        : Person(Name, Age, Sex), studentID(ID), className(Class), chineseScore(Chinese), mathScore(Math), englishScore(English) {}
+
+    void inputStudentID() {
+        cin >> studentID;
+    }
+
+    void inputClassName() {
+        cin >> className;
+    }
+
+    void inputChinese() {
+        cin >> chineseScore;
+    }
+
+    void inputMath() {
+        cin >> mathScore;
+    }
+
+    void inputEnglish() {
+        cin >> englishScore;
+    }
+
+    void printStudentID() {
+        cout << studentID << endl;
+    }
+
+    void printClassName() {
+        cout << className << endl;
+    }
+
+    void printChinese() {
+        cout << chineseScore << endl;
+    }
+
+    void printMath() {
+        cout << mathScore << endl;
+    }
+
+    void printEnglish() {
+        cout << englishScore << endl;
+    }
+};
+
+int main(){
+    Teacher t1, t2("张华", 33, "男", "T001", "讲师", "计算机系");
+    Student s1, s2("李丽", 19, "女", "S001", "0309201", 90, 92, 98);
+    t1.inputname();
+    t1.inputage();
+    s1.inputChinese();
+    s1.inputname();
+    t1.printname();
+    t1.printage();
+    s1.printname();
+    s1.printage();
+    t2.printname();
+    t2.printage();
+    s2.printname();
+    s2.printage();
+    return 0;
+}

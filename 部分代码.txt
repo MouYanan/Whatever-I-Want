@@ -1,0 +1,1453 @@
+                 凯撒加密
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+#define MAX_LENGTH 100
+
+int main() {
+    char message[MAX_LENGTH];
+    int shift;
+    fgets(message, MAX_LENGTH, stdin);
+    message[strcspn(message, "\n")] = '\0';
+    scanf("%d", &shift);
+    for (int i = 0; i < strlen(message); i++) {
+        if (isalpha(message[i])) {
+            if (isupper(message[i])) {
+                message[i] = ((message[i] - 'A' + shift) % 26 + 'A');
+            } else {
+                message[i] = ((message[i] - 'a' + shift) % 26 + 'a');
+            }
+        }
+    }
+
+    printf("%s\n", message);
+    return 0;
+}
+
+
+
+				最大公因数
+#include <stdio.h>
+int gcd(int m, int n);
+int main()
+{
+    int a, b;
+    while (scanf("%d %d", &a, &b) != EOF)
+    {
+        printf("%d\n", gcd(a, b));
+    }
+    return 0;
+}
+
+int gcd(int m,int n){
+    while (n!= 0) {
+        int temp = n;
+        n = m % n;
+        m = temp;
+    }
+    return m;
+}
+
+
+				读取一个整数的各位数字
+#include <stdio.h>
+int digit(int n, int k);
+int main()
+{
+    int a, b;
+    while (scanf("%d %d", &a, &b) != EOF)
+    {
+        printf("%d\n", digit(a, b));
+    }
+    return 0;
+}
+
+int digit(int n,int k){
+    int count = 0;
+    int temp = n;
+    while (temp > 0) {
+        count++;
+        temp /= 10;
+    }
+    if (k > count) {
+        return 0;
+    }
+    for (int i = 0; i <  k-1; i++) {
+        n /= 10;
+    }
+    return n % 10;
+
+}
+
+
+
+			计算一年中过了多少天
+#include <stdio.h>
+int day_of_year(int month, int day, int year);
+int main()
+{
+    int m, d, y;
+    while (scanf("%d %d %d", &m, &d, &y) != EOF)
+    {
+        printf("%d\n", day_of_year(m, d, y));
+    }
+    return 0;
+}
+
+int day_of_year(int mouth,int day,int year){
+    int sum;
+    if(mouth==1){
+        sum=day;
+    }
+    if(mouth==2){
+        sum=day+31;
+    }
+    if(mouth==3){
+        sum=day+31+28;
+    }
+    if(mouth==4){
+        sum=day+31+28+31;
+    }
+    if(mouth==5){
+        sum=day+31+28+31+30;
+    }
+    if(mouth==6){
+        sum=day+31+28+31+30+31;
+    }
+    if(mouth==7){
+        sum=day+28+31+30+30+31+31;
+    }
+    if(mouth==8){
+        sum=day+31+28+31+30+31+30+31;
+    }
+    if(mouth==9){
+        sum=day+31+28+31+30+31+30+31+31;
+    }
+    if(mouth==10){
+        sum=day+31+28+31+30+31+30+31+31+30;
+    }
+    if(mouth==11){
+        sum=day+31+28+31+30+31+30+31+31+30+31;
+    }
+    if(mouth==12){
+        sum=day+31+28+31+30+31+30+31+31+30+31+30;
+    }
+    else if (0 == year%400 ||0 != year%100 && 0 == year%4){
+        sum=sum+1;
+    }
+    return sum;
+}
+
+
+
+
+
+		数字排序
+#include <stdio.h>
+#define N 100
+void selection_sort(int a[], int len);
+int  main()
+{
+    int a[N], i = 0, len;
+    while (scanf("%d", &a[i]) == 1)
+    {
+        i++;
+    }
+    len = i;
+    selection_sort(a, len);
+    for (i = 0; i < len; i++)
+    {
+        if (i == 0)    printf("%d", a[i]);
+        else    printf(" %d", a[i]);
+    }
+    printf("\n");
+    return  0;
+}
+
+
+void selection_sort(int a[], int len) {
+    if (len > 1) {
+        int max_index = 0;
+        // 找出最大元素的下标
+        for (int j = 1; j < len; j++) {
+            if (a[j] > a[max_index]) {
+                max_index = j;
+            }
+        }
+        // 交换最大元素和最后一个元素
+        int temp = a[max_index];
+        a[max_index] = a[len - 1];
+        a[len - 1] = temp;
+        // 递归调用对前n - 1个元素排序
+        selection_sort(a, len - 1);
+    }
+}
+
+
+
+		求x的n次方
+#include <stdio.h>
+int power(int x, int n);
+int main()
+{
+    int x, n;
+    scanf("%d %d", &x, &n);
+    printf("%d\n", power(x, n));
+    return 0;
+}
+int power(int x, int n) {
+    int sum = 1;
+    for (int i = 1; i <= n; i++) {
+        sum *= x;
+    }
+    return sum;
+}
+
+
+
+			交换数字
+#include <stdio.h>
+void swap(int *a, int *b);
+int main()
+{
+    int a, b;
+    scanf("%d %d", &a, &b);
+    swap(&a, &b);
+    printf("%d %d\n", a, b);
+    return 0;
+}
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+
+
+
+		输出数组中第一大和第二大的数
+void find_two_largest(const int a[], int n, int *largest, int *second_largest) {
+    if (n < 2) {
+        // 如果数组元素个数小于2，直接将第一个元素赋值给最大和第二大（这里假设不符合要求的情况简单这样处理）
+        *largest = a[0];
+        *second_largest = a[0];
+        return;
+    }
+    // 先假设前两个元素为最大和第二大
+    *largest = a[0];
+    *second_largest = a[1];
+    if (*second_largest > *largest) {
+        // 如果第二个元素大于第一个元素，交换它们
+        int temp = *largest;
+        *largest = *second_largest;
+        *second_largest = temp;
+    }
+    for (int i = 2; i < n; i++) {
+        if (a[i] > *largest) {
+            // 如果当前元素大于最大元素，更新最大元素和第二大元素
+            *second_largest = *largest;
+            *largest = a[i];
+        } else if (a[i] > *second_largest) {
+            // 如果当前元素大于第二大元素但小于最大元素，更新第二大元素
+            *second_largest = a[i];
+        }
+    }
+}
+
+
+
+		寻找最大的数
+#include <stdio.h>
+#define N 1005
+int *find_largest(const int a[], int n);
+int main()
+{
+    int n;
+    int a[N], *p, i;
+    scanf("%d", &n);
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &a[i]);
+    }
+    p = find_largest(a, n);
+    printf("%d", *p);
+    return 0;
+}
+int *find_largest(const int a[], int n) {
+    if (n <= 0) {
+        return NULL;
+    }
+    int *max_ptr = (int *)a;  // 先假设第一个元素为最大元素，指向它的指针赋值给max_ptr
+    for (int i = 1; i < n; i++) {
+        if (a[i] > *max_ptr) {
+            max_ptr = (int *)&a[i];  // 如果当前元素更大，更新max_ptr指向当前更大的元素
+        }
+    }
+    return max_ptr;
+}
+
+
+
+
+		在一行中输入一个整数total_sec，表示从午夜开始计算的秒数。
+#include <stdio.h>
+#include <stdlib.h>
+
+void split_time(int total_sec, int *hr, int *min, int *sec);
+
+int main()
+{
+    int total_sec;
+    int hr, min, sec;
+
+    scanf("%d", &total_sec);
+    split_time(total_sec, &hr, &min, &sec);
+    printf("%.2d:%.2d:%.2d\n", hr, min, sec);
+
+    return 0;
+}
+void split_time(int total_sec, int *hr, int *min, int *sec) {
+    *hr = total_sec / 3600;  // 计算小时数，总秒数除以3600
+    total_sec %= 3600;      // 剩余的秒数
+    *min = total_sec / 60;  // 用剩余秒数计算分钟数
+    *sec = total_sec % 60;
+}
+
+
+
+
+		用指针逆排序
+#include <stdio.h>
+#include <string.h>
+#define MAX_LENGTH 100  // 假设消息的最大长度，可以根据实际需求调整
+
+void reverse_print(char *message) {
+    char *end = message + strlen(message) - 1;  // 找到字符串末尾的指针
+    while (end >= message) {
+        printf("%c", *end);  // 输出当前指针指向的字符
+        end--;  // 指针向前移动一位（指向更靠前的字符）
+    }
+    printf("\n");
+}
+
+int main() {
+    char message[MAX_LENGTH];
+    fgets(message, MAX_LENGTH, stdin);  // 读取用户输入的消息
+    // 去除fgets可能读取到的换行符（如果存在）
+    if (message[strlen(message) - 1] == '\n') {
+        message[strlen(message) - 1] = '\0';
+    }
+    reverse_print(message);
+    return 0;
+}
+
+
+
+
+
+			检查一段话是否是回文
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+// 函数声明，用于判断是否为回文
+int is_palindrome(char *message);
+
+int main() {
+    char message[1000];  // 假设消息最大长度为1000，可以根据实际调整
+    fgets(message, 1000, stdin);
+    // 去除fgets可能读取到的换行符（如果存在）
+    if (message[strlen(message) - 1] == '\n') {
+        message[strlen(message) - 1] = '\0';
+    }
+    if (is_palindrome(message)) {
+        printf("Palindrome\n");
+    } else {
+        printf("Not a palindrome\n");
+    }
+    return 0;
+}
+
+// 函数定义，判断是否为回文
+int is_palindrome(char *message) {
+    char *left = message;  // 指向字符串开头的指针
+    char *right = message + strlen(message) - 1;  // 指向字符串末尾的指针
+    while (left < right) {
+        // 跳过左边非字母字符
+        while (left < right &&!isalpha(*left)) {
+            left++;
+        }
+        // 跳过右边非字母字符
+        while (left < right &&!isalpha(*right)) {
+            right--;
+        }
+        if (tolower(*left)!= tolower(*right)) {
+            return 0;  // 如果对应字母不相等（不区分大小写），不是回文，返回0
+        }
+        left++;
+        right--;
+    }
+    return 1;  // 遍历完都相等，是回文，返回1
+}
+
+
+
+
+			首字母排序单词
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LENGTH 20  // 假设单词最大长度为20个字母
+#define STOP_LENGTH 4   // 停止读入的单词长度
+
+// 比较两个单词，返回值小于0表示s1小于s2，等于0表示相等，大于0表示s1大于s2
+int compare_words(char *s1, char *s2) {
+    return strcmp(s1, s2);
+}
+
+int main() {
+    char word[MAX_LENGTH];
+    char min_word[MAX_LENGTH];
+    char max_word[MAX_LENGTH];
+    int first_word = 1;  // 标记是否是第一个输入的单词
+    while (1) {
+        scanf("%s", word);
+        if (strlen(word) == STOP_LENGTH) {
+            break;
+        }
+        if (first_word) {
+            strcpy(min_word, word);
+            strcpy(max_word, word);
+            first_word = 0;
+        } else {
+            int result = compare_words(word, min_word);
+            if (result < 0) {
+                strcpy(min_word, word);
+            }
+            result = compare_words(word, max_word);
+            if (result > 0) {
+                strcpy(max_word, word);
+            }
+        }
+    }
+    printf("%s\n", min_word);
+    printf("%s\n", max_word);
+    return 0;
+}
+
+
+
+
+		读数字
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// 定义一个结构体来存储数字对应的拼音
+typedef struct {
+    int num;
+    char pinyin[10];
+} NumPinyin;
+
+// 初始化数字与拼音的对应关系数组
+NumPinyin num_pinyin[] = {
+    {0, "ling"},
+    {1, "yi"},
+    {2, "er"},
+    {3, "san"},
+    {4, "si"},
+    {5, "wu"},
+    {6, "liu"},
+    {7, "qi"},
+    {8, "ba"},
+    {9, "jiu"}
+};
+
+// 函数声明，用于将整数的每一位转换为拼音输出
+void print_pinyin(int num);
+
+int main() {
+    int num;
+    scanf("%d", &num);
+    print_pinyin(num);
+    printf("\n");
+    return 0;
+}
+
+// 函数定义，实现将整数的每一位转换为拼音输出的功能
+void print_pinyin(int num) {
+    if (num < 0) {
+        printf("fu ");
+        num = -num;
+    }
+    int digits[6];  // 用于存储整数每一位数字，最多6位（考虑到范围边界情况）
+    int index = 0;
+    do {
+        digits[index++] = num % 10;
+        num /= 10;
+    } while (num > 0);
+    for (int i = index - 1; i >= 0; i--) {
+        for (int j = 0; j < sizeof(num_pinyin) / sizeof(num_pinyin[0]); j++) {
+            if (digits[i] == num_pinyin[j].num) {
+                printf("%s", num_pinyin[j].pinyin);
+                if (i!= 0) {
+                    printf(" ");
+                }
+                break;
+            }
+        }
+    }
+}
+
+
+
+
+			题目说起来很简单，你会读到两个字符串，每个字符串占据一行，每个字符串的长度均小于10000字符，而且第一个字符串的长度小于第二个字符串的。
+			你的程序要找出第一个字符串在第二个字符串中出现的位置，输出这些	位置，如果找不到，则输出-1。
+			注意：第一个字符的位置是0。第一个字符串在第二个字符串中的位置可能不止一处。字符串中可能含有空格。两个字符串的长度一定大于0。
+		#include <stdio.h>
+#include <string.h>
+
+// 函数声明，用于查找子串在主串中的位置
+void find_positions(char *sub_str, char *main_str);
+
+int main() {
+    char sub_str[10000];
+    char main_str[10000];
+    // 读取第一个字符串（子串）
+    fgets(sub_str, 10000, stdin);
+    // 去除fgets读取到的换行符（如果存在）
+    if (sub_str[strlen(sub_str) - 1] == '\n') {
+        sub_str[strlen(sub_str) - 1] = '\0';
+    }
+    // 读取第二个字符串（主串）
+    fgets(main_str, 10000, stdin);
+    if (main_str[strlen(main_str) - 1] == '\n') {
+        main_str[strlen(main_str) - 1] = '\0';
+    }
+    find_positions(sub_str, main_str);
+    return 0;
+}
+
+// 函数定义，实现查找子串在主串中位置的功能
+void find_positions(char *sub_str, char *main_str) {
+    int sub_len = strlen(sub_str);
+    int main_len = strlen(main_str);
+    int found = 0;  // 标记是否找到子串，初始化为0表示未找到
+    for (int i = 0; i <= main_len - sub_len; i++) {
+        int j;
+        for (j = 0; j < sub_len; j++) {
+            if (main_str[i + j]!= sub_str[j]) {
+                break;
+            }
+        }
+        if (j == sub_len) {
+            printf("%d ", i);
+            found = 1;
+        }
+    }
+    if (!found) {
+        printf("-1");
+    }
+}
+
+
+
+
+
+			国际电话查询
+#include <stdio.h>
+
+// 定义结构体，表示电话区号和对应的国家
+struct dialing_code {
+    char *country;
+    int code;
+};
+
+// 定义包含多个国家电话区号和对应国家信息的数组
+const struct dialing_code country_codes[] =
+    {{"Argentina", 54}, {"Bangladesh", 880},
+     {"Brazil", 55}, {"Burma (Myanmar)", 95},
+     {"China", 86}, {"Colombia", 57},
+     {"Congo, Dem. Rep. of", 243}, {"Egypt", 20},
+     {"Ethiopia", 251}, {"France", 33},
+     {"Germany", 49}, {"India", 91},
+     {"Indonesia", 62}, {"Iran", 98},
+     {"Italy", 39}, {"Japan", 81},
+     {"Mexico", 52}, {"Nigeria", 234},
+     {"Pakistan", 92}, {"Philippines", 63},
+     {"Poland", 48}, {"Russia", 7},
+     {"South Africa", 27}, {"South Korea", 82},
+     {"Spain", 34}, {"Sudan", 249},
+     {"Thailand", 66}, {"Turkey", 90},
+     {"Ukraine", 380}, {"United Kingdom", 44},
+     {"United States", 1}, {"Vietnam", 84}};
+
+int main() {
+    int input_code;
+    scanf("%d", &input_code);
+    int found = 0;
+    for (int i = 0; i < sizeof(country_codes) / sizeof(country_codes[0]); i++) {
+        if (input_code == country_codes[i].code) {
+            printf("%s\n", country_codes[i].country);
+            found = 1;
+            break;
+        }
+    }
+    if (!found) {
+        printf("No corresponding country found!\n");
+    }
+    return 0;
+}
+
+
+
+
+			逆波兰排序
+#include <stdio.h>
+int main() {
+    int top=-1;
+    char s[1000];
+    int st[1000];
+    char x;
+    char y;
+    scanf("%s", s);
+    int i = 0;
+    while (i < strlen(s)) {
+        if (s[i]>= '0' && s[i] <= '9') {
+            top++;
+            st[top] = s[i]-'0';
+        }
+        else {
+            x = st[top]; top--;
+            y = st[top];
+            if (s[i] == '+') {
+                st[top] = x + y;
+            }
+            else if (s[i] == '-') {
+                st[top] = y-x;
+            }
+            else if (s[i] == '*') {
+                st[top] = x * y;
+            }
+            else if (s[i] == '/') {
+                st[top] = y/x;
+            }
+
+        }
+        i++;
+    }
+    printf("%d", st[0]);
+    return 0;
+}
+
+
+
+
+		成绩排序
+#include <stdio.h>
+#include <stdlib.h>
+
+struct student {
+    char name[11];
+    char id[11];
+    int goal;
+};
+
+int main() {
+    int n, k, l;
+    scanf("%d", &n);
+    struct student* students = (struct student*)malloc(n * sizeof(struct student));
+    for (int i = 0; i < n; i++) {
+        scanf("%10s%10s%d", students[i].name, students[i].id, &students[i].goal);
+    }
+    int max = students[0].goal;
+    int min = students[0].goal;
+    for (int a = 0; a < n; a++) {
+        if (students[a].goal > max) {
+            max = students[a].goal;
+            l = a;
+        }
+        else if (students[a].goal < min) {
+            min = students[a].goal;
+            k = a;
+        }
+    }
+    printf("%s %s\n", students[l].name, students[l].id);
+    printf("%s %s\n", students[k].name, students[k].id);
+    free(students);
+    return 0;
+}
+
+
+
+
+		查询航班
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+
+// 将时间字符串转换为分钟数
+int convertTimeToMinutes(const char *timeStr) {
+    int hours, minutes;
+    if (sscanf(timeStr, "%d:%d", &hours, &minutes) != 2) {
+        fprintf(stderr, "Invalid time format.\n");
+        exit(EXIT_FAILURE);
+    }
+    return hours * 60 + minutes;
+}
+
+// 将分钟数转换为时间字符串
+void convertMinutesToTime(int minutes, char *result) {
+    int hours = minutes / 60;
+    int remainMinutes = minutes % 60;
+    char am_pm[4];
+    if (hours < 12) {
+        strcpy(am_pm, "a.m.");
+        if (hours == 0) {
+            hours = 12; // 12-hour clock midnight case
+        }
+    } else {
+        strcpy(am_pm, "p.m.");
+        if (hours > 12) {
+            hours -= 12; // 12-hour clock PM case
+        }
+    }
+    sprintf(result, "%02d:%02d %s", hours, remainMinutes, am_pm);
+}
+
+// 查找最接近的航班时间
+int findClosestFlight(int inputTime, int *departureTimes, int numFlights) {
+    int minDiff = INT_MAX;
+    int closestIndex = -1;
+    for (int i = 0; i < numFlights; i++) {
+        int diff = abs(inputTime - departureTimes[i]);
+        if (diff < minDiff) {
+            minDiff = diff;
+            closestIndex = i;
+        }
+    }
+    return closestIndex;
+}
+
+int main() {
+    // 航班起飞和到达时间（分钟）
+    int departureTimes[] = {480, 583, 699, 767, 840, 945, 1020, 1125};
+    int arrivalTimes[] = {617, 731, 831, 900, 966, 1080, 1200, 1260};
+
+    char inputTimeStr[6];
+    scanf("%5s", inputTimeStr); // 限制输入长度以避免溢出
+
+    int inputTime = convertTimeToMinutes(inputTimeStr);
+
+    int numFlights = sizeof(departureTimes) / sizeof(departureTimes[0]);
+    int closestIndex = findClosestFlight(inputTime, departureTimes, numFlights);
+
+    char departureTimeStr[20];
+    char arrivalTimeStr[20];
+    convertMinutesToTime(departureTimes[closestIndex], departureTimeStr);
+    convertMinutesToTime(arrivalTimes[closestIndex], arrivalTimeStr);
+
+    printf("departure time: %s\n", departureTimeStr);
+    printf("arriving time: %s\n", arrivalTimeStr);
+
+    return 0;
+}
+
+
+
+		链表第一个
+
+#include <stdio.h>
+#include <stdlib.h>
+struct node *add_to_list(struct node *head, int n) {
+    struct node *new_node = (struct node *)malloc(sizeof(struct node));
+    new_node->value = n;
+    new_node->next = head;
+    head = new_node;
+    return head;
+}
+
+struct node *build_list() {
+    struct node *head = NULL;
+    int value;
+    while (scanf("%d", &value) && value != -1) {
+        head = add_to_list(head, value);
+    }
+    return head;
+}
+
+struct node *search_list(struct node *head, int n) {
+    struct node *current = head;
+    while (current != NULL) {
+        if (current->value == n) {
+            return current;
+        }
+        current = current->next;
+    }
+    return NULL;
+}
+
+struct node *delete_from_list(struct node *head, int n) {
+    if (head == NULL) {
+        return NULL;
+    }
+    if (head->value == n) {
+        struct node *temp = head;
+        head = head->next;
+        free(temp);
+        return head;
+    }
+    struct node *current = head;
+    while (current->next != NULL && current->next->value != n) {
+        current = current->next;
+    }
+    if (current->next != NULL) {
+        struct node *temp = current->next;
+        current->next = current->next->next;
+        free(temp);
+    }
+    return head;
+}
+
+void print_list(struct node *head) {
+    struct node *current = head;
+    while (current != NULL) {
+        printf("%d", current->value);
+        if (current->next != NULL) {
+            printf(",");
+        }
+        current = current->next;
+    }
+    printf("\n");
+}
+
+
+struct node{
+    int value;
+    struct node *next;
+};
+
+struct node *add_to_list(struct node *head, int n);
+struct node *build_list();
+struct node *search_list(struct node *head, int n);
+struct node *delete_from_list(struct node *head, int n);
+void print_list(struct node *head);
+
+int main()
+{
+     struct node *first = NULL;
+     int n;
+
+     first = build_list();
+     print_list(first);
+     scanf("%d", &n);
+     if(search_list(first, n) == NULL)
+     {
+         printf("NO\n");
+     }
+     else
+     {
+         printf("YES\n");
+     }
+      first = delete_from_list(first, n);
+     print_list(first);
+
+     return 0;
+}
+
+
+
+			链表第二个
+#include <stdio.h>
+#include <stdlib.h>
+
+// 向链表首部插入一个值为n的结点，使链表的结点值从小到大有序
+struct node *insert(struct node *head, int n) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->value = n;
+    newNode->next = NULL;
+    if (head == NULL) {
+        return newNode;
+    }
+    if (n < head->value) {
+        newNode->next = head;
+        return newNode;
+    }
+    struct node *cur = head;
+    while (cur->next!= NULL && cur->next->value < n) {
+        cur = cur->next;
+    }
+    newNode->next = cur->next;
+    cur->next = newNode;
+    return head;
+}
+
+// 建立链表，调用函数struct node *insert(struct node *head, int n)
+struct node *build_list() {
+    struct node *head = NULL;
+    int num;
+    scanf("%d", &num);
+    while (num!= -1) {
+        head = insert(head, num);
+        scanf("%d", &num);
+    }
+    return head;
+}
+
+// 搜索链表
+struct node *search_list(struct node *head, int n) {
+    struct node *cur = head;
+    while (cur!= NULL) {
+        if (cur->value == n) {
+            return cur;
+        }
+        cur = cur->next;
+    }
+    return NULL;
+}
+
+// 删除链表中值为n的结点，并释放该结点
+struct node *delete_from_list(struct node *head, int n) {
+    if (head == NULL) {
+        return head;
+    }
+    if (head->value == n) {
+        struct node *temp = head;
+        head = head->next;
+        free(temp);
+        return head;
+    }
+    struct node *cur = head;
+    while (cur->next!= NULL && cur->next->value!= n) {
+        cur = cur->next;
+    }
+    if (cur->next!= NULL) {
+        struct node *temp = cur->next;
+        cur->next = cur->next->next;
+        free(temp);
+    }
+    return head;
+}
+
+// 打印链表
+void print_list(struct node *head) {
+    struct node *cur = head;
+    while (cur!= NULL) {
+        printf("%d", cur->value);
+        cur = cur->next;
+        if (cur!= NULL) {
+            printf(",");
+        }
+    }
+    printf("\n");
+}
+struct node{
+    int value;
+    struct node *next;
+};
+struct node *insert(struct node *head, int n);
+struct node *build_list();
+struct node *search_list(struct node *head, int n);
+struct node *delete_from_list(struct node *head, int n);
+void print_list(struct node *head);
+int main()
+{
+     struct node *first = NULL;
+     int n;
+     first = build_list();
+     print_list(first);
+     scanf("%d", &n);
+     if(search_list(first, n) == NULL)
+     {
+         printf("NO\n");
+     }
+     else
+     {
+         printf("YES\n");
+     }
+      first = delete_from_list(first, n);
+     print_list(first);
+     return 0;
+}
+
+
+
+
+
+		链表第三个
+#include <stdio.h>
+#include <stdlib.h>
+
+// 向链表首部插入一个值为n的结点
+void add_to_list(struct node **head, int n) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->value = n;
+    newNode->next = *head;
+    *head = newNode;
+}
+
+// 建立链表，调用函数add_to_list(struct node **head, int n)
+struct node *build_list() {
+    struct node *head = NULL;
+    int num;
+    scanf("%d", &num);
+    while (num!= -1) {
+        add_to_list(&head, num);
+        scanf("%d", &num);
+    }
+    return head;
+}
+
+// 搜索链表
+struct node *search_list(struct node *head, int n) {
+    struct node *cur = head;
+    while (cur!= NULL) {
+        if (cur->value == n) {
+            return cur;
+        }
+        cur = cur->next;
+    }
+    return NULL;
+}
+
+// 删除链表中值为n的结点，并释放该结点
+void delete_from_list(struct node **head, int n) {
+    if (*head == NULL) {
+        return;
+    }
+    if ((*head)->value == n) {
+        struct node *temp = *head;
+        *head = (*head)->next;
+        free(temp);
+        return;
+    }
+    struct node *cur = *head;
+    while (cur->next!= NULL && cur->next->value!= n) {
+        cur = cur->next;
+    }
+    if (cur->next!= NULL) {
+        struct node *temp = cur->next;
+        cur->next = cur->next->next;
+        free(temp);
+    }
+}
+
+// 打印链表
+void print_list(struct node *head) {
+    struct node *cur = head;
+    while (cur!= NULL) {
+        printf("%d", cur->value);
+        cur = cur->next;
+        if (cur!= NULL) {
+            printf(",");
+        }
+    }
+    printf("\n");
+}
+
+struct node{
+    int value;
+    struct node *next;
+};
+void add_to_list(struct node **head, int n);
+struct node *build_list();
+struct node *search_list(struct node *head, int n);
+void delete_from_list(struct node **head, int n);
+void print_list(struct node *head);
+int main()
+{
+     struct node *first = NULL;
+     int n;
+     first = build_list();
+     print_list(first);
+     scanf("%d", &n);
+     if(search_list(first, n) == NULL)
+     {
+         printf("NO\n");
+     }
+     else
+     {
+         printf("YES\n");
+     }
+     delete_from_list(&first, n);
+     print_list(first);
+     return 0;
+}
+
+
+
+
+			英文单词排序
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+// 交换两个指针指向的字符串
+void swap(char **a, char **b) {
+    char *temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+// 比较函数，用于qsort，按照字符串长度比较
+int compare(const void *p1, const void *p2) {
+    char **s1 = (char **)p1;
+    char **s2 = (char **)p2;
+    return strlen(*s1) - strlen(*s2);
+}
+
+int main() {
+    char **words = (char **)malloc(20 * sizeof(char *));
+    int count = 0;
+    char input[21];
+    while (1) {
+        scanf("%s", input);
+        if (input[0] == '#') {
+            break;
+        }
+        words[count] = (char *)malloc((strlen(input) + 1) * sizeof(char));
+        strcpy(words[count], input);
+        count++;
+    }
+
+    // 使用qsort进行排序
+    qsort(words, count, sizeof(char *), compare);
+
+    // 输出排序后的结果
+    for (int i = 0; i < count; i++) {
+        printf("%s", words[i]);
+        if (i < count - 1) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+
+    // 释放动态分配的内存
+    for (int i = 0; i < count; i++) {
+        free(words[i]);
+    }
+    free(words);
+
+    return 0;
+}
+
+
+
+
+
+			查找最长单词
+// 读入颜色相关的英文单词，存入指针数组，并返回单词个数
+int read_color(char **color) {
+    int count = 0;
+    char input[21];
+    while (1) {
+        scanf("%s", input);
+        if (input[0] == '#') {
+            break;
+        }
+        color[count] = (char *)malloc((strlen(input) + 1) * sizeof(char));
+        strcpy(color[count], input);
+        count++;
+    }
+    return count;
+}
+
+// 查找最长单词，返回指向第一个最长单词的指针数组元素的指针
+char **find_max_len(const char **s, int n) {
+    int maxLen = 0;
+    int maxIndex = 0;
+    for (int i = 0; i < n; i++) {
+        int curLen = strlen(s[i]);
+        if (curLen > maxLen) {
+            maxLen = curLen;
+            maxIndex = i;
+        }
+    }
+    return (char **)&s[maxIndex];
+}
+
+
+
+
+			将二进制数特定位变反
+#include <stdio.h>
+
+int main() {
+    int num;
+    scanf("%d", &num);
+    // 通过异或操作将低4位变反，0 ^ 1 = 1，1 ^ 1 = 0
+    num = num ^ 15;
+    printf("%d\n", num);
+    return 0;
+}
+
+
+
+
+			
+			取一个整数的低8位
+#include <stdio.h>
+
+int main() {
+    int num;
+    scanf("%d", &num);
+    // 通过与运算取出低8位，8位二进制数最大表示为255（二进制为11111111）
+    int result = num & 255;
+    printf("%d\n", result);
+    return 0;
+}
+
+
+
+			谁是嫌疑犯？
+#include <stdio.h>
+#include <stdbool.h>
+
+// 定义一个函数，用于检查给定的作案组合是否满足所有条件
+bool check_combination(bool A, bool B, bool C, bool D, bool E, bool F) {
+    // 条件1：A、B至少有1人作案
+    if (!(A || B)) {
+        return false;
+    }
+
+    // 条件2：A、E、F三人中至少有2人参与作案
+    if (!(A + E + F >= 2)) {
+        return false;
+    }
+
+    // 条件3：A、D不可能是同案犯
+    if (A && D) {
+        return false;
+    }
+
+    // 条件4：B、C或同时作案，或与本案无关
+    if ((B && !C) || (!B && C)) {
+        return false;
+    }
+
+    // 条件5：C、D中有且仅有1人作案
+    if (!(C ^ D)) {
+        return false;
+    }
+
+    // 条件6：如果D没有参与作案，则E也不可能参与作案
+    if (!D && E) {
+        return false;
+    }
+
+    // 如果所有条件都满足，则返回true
+    return true;
+}
+
+int main() {
+    // 使用穷举法，逐一检查所有可能的作案组合
+    for (int A = 0; A <= 1; A++) {
+        for (int B = 0; B <= 1; B++) {
+            for (int C = 0; C <= 1; C++) {
+                for (int D = 0; D <= 1; D++) {
+                    for (int E = 0; E <= 1; E++) {
+                        for (int F = 0; F <= 1; F++) {
+                            // 检查当前组合是否满足所有条件
+                            if (check_combination(A, B, C, D, E, F)) {
+                                // 输出符合条件的作案人
+                                if (A) printf("A ");
+                                if (B) printf("B ");
+                                if (C) printf("C ");
+                                if (D) printf("D ");
+                                if (E) printf("E ");
+                                if (F) printf("F");
+                                printf("\n");
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+
+			 判断是否属于同一个网络
+#include <stdio.h>
+#include <string.h>
+
+// 将十进制的IP地址字符串转换为32位整数表示
+int ip_to_int(char *ip) {
+    int num[4];
+    sscanf(ip, "%d.%d.%d.%d", &num[0], &num[1], &num[2], &num[3]);
+    return (num[0] << 24) + (num[1] << 16) + (num[2] << 8) + num[3];
+}
+
+// 进行与运算判断是否在同一子网
+int same_subnet(int host_ip, int subnet_mask, int check_ip) {
+    return (host_ip & subnet_mask) == (check_ip & subnet_mask);
+}
+
+int main() {
+    char host_ip_str[20], subnet_mask_str[20];
+    scanf("%s %s", host_ip_str, subnet_mask_str);
+    int host_ip = ip_to_int(host_ip_str);
+    int subnet_mask = ip_to_int(subnet_mask_str);
+
+    int n;
+    scanf("%d", &n);
+    for (int i = 0; i < n; i++) {
+        char check_ip_str[20];
+        scanf("%s", check_ip_str);
+        int check_ip = ip_to_int(check_ip_str);
+        if (same_subnet(host_ip, subnet_mask, check_ip)) {
+            printf("YES\n");
+        } else {
+            printf("NO\n");
+        }
+    }
+    return 0;
+}
+
+
+
+
+
+			IP地址转换
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char binary_ip[33];
+    scanf("%s", binary_ip);
+
+    int decimal_ip[4] = {0};
+    // 依次处理4个8位二进制数
+    for (int i = 0; i < 4; i++) {
+        int start = i * 8;
+        for (int j = 0; j < 8; j++) {
+            decimal_ip[i] = decimal_ip[i] * 2 + (binary_ip[start + j] - '0');
+        }
+    }
+
+    printf("%d.%d.%d.%d\n", decimal_ip[0], decimal_ip[1], decimal_ip[2], decimal_ip[3]);
+    return 0;
+}
+
+
+
+
+
+			字母三角形
+#include <stdio.h>
+int main()
+{
+    char n='A';
+    int a,i;
+    scanf("%d",&a);
+    for(i=0;i<=a-1;i++){
+        for(int k=0;k<a-i-1;k++) {
+            printf(" ");
+        }
+        for(int j=1;j<=i*2+1;j++){
+            printf("%c",n);
+        }
+        printf("\n");
+        n++;
+    }
+    return 0;
+}
+
+
+
+
+		计算单词的值		
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    char word;
+    int v=0;
+    while((word=getchar())!='\n'){
+
+        if (word == 'a' ||word == 'e' ||word == 'i' ||word == 'l' ||word == 'n' ||word == 'o' ||word == 'r' ||word == 's' ||word == 't' ||word == 'u' ) {
+            v = v + 1;
+        }
+        else if(word == 'd' ||word == 'g' ){
+            v=v+2;
+        }else if(word == 'b' ||word == 'c' ||word == 'm' ||word == 'p'){
+            v=v+3;
+        }
+        else if(word == 'f' ||word == 'h' ||word == 'v' ||word == 'w' ||word == 'y'){
+            v=v+4;
+        }
+        else if(word == 'k' ){
+            v=v+5;
+        }
+        else if(word == 'j' ||word == 'x' ){
+            v=v+8;
+        }
+        else if (word == 'q' ||word == 'z' ){
+            v=v+10;
+        }
+    }
+    printf("%d",v);
+    return 0 ;
+}
+
+
+
+
+			查找元音字母
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    char word;
+    int v=0;
+    while((word=getchar())!='\n'){
+
+        if (word == 'a' ||word == 'e' ||word == 'i' ||word == 'o' ||word == 'u' ||word == 'A' ||word == 'E' ||word == 'I' ||word == 'O' ||word == 'U' ) {
+            v = v + 1;
+        }
+    }
+    printf("%d",v);
+    return 0 ;
+}
+
+
+
+
+		二进制转十进制
+#include<stdio.h> 
+#include<string.h> 
+#include<math.h> 
+int main() 
+{ 	
+    char a[100]; 	
+    long long int i,n,len,temp; 	
+    long long int sum; 	
+    int j; 	
+    scanf("%lld",&n);	 	
+    getchar(); 	
+    while(n--) 	
+        { 		
+            sum=0; 		
+    temp=0; 		
+    j=0; 	 		
+    gets(a); 		
+    len=strlen(a); 		
+    for(i=len-1;i>=0;i--) 		
+        { 			
+            temp=a[i]-48; 			
+    sum+=temp*(int)pow(2,j); 			
+    j++; 		
+    } 		
+    printf("%lld\n",sum); 	
+    } 
+    }
